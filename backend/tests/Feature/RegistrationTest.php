@@ -178,7 +178,7 @@ class RegistrationTest extends TestCase
         Notification::fake();
         $code = $this->sendCode();
         $this->postJson('/api/register/verify', ['code' => $code])->assertOk();
-        $existing = User::factory()->create(['email' => self::EMAIL]);
+        $existing = User::factory()->create(['email' => 'Anne@Example.COM']);
         $this->postJson('/api/register', self::DETAILS)->assertJsonPath('step', 'existing');
         $this->assertGuest('site');
         $this->assertSame($existing->name, User::sole()->name);
@@ -227,8 +227,8 @@ class RegistrationTest extends TestCase
 
     private function sendCode(bool $panel = false): string
     {
-        $response = $this->postJson($panel ? '/register/code' : '/api/register/code', ['email' => self::EMAIL]);
-        $response->assertOk()->assertJsonPath('step', 'code');
+        $response = $this->postJson($panel ? '/register/code' : '/api/register/code', ['email' => 'Anne@Example.COM']);
+        $response->assertOk()->assertJsonPath('step', 'code')->assertJsonPath('email', self::EMAIL);
         $cookie = config('session.cookie').($panel ? '' : '_site');
         $this->withCredentials()->withCookie($cookie, $response->getCookie($cookie)->getValue());
 

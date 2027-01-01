@@ -73,10 +73,15 @@ class RegistrationController extends Controller
     public function sendCode(Request $request, RegistrationCode $codes): JsonResponse
     {
         abort_if($this->guard($request)->check(), 403);
+        $email = $request->input('email');
+        if (is_string($email)) {
+            $request->merge(['email' => mb_strtolower($email)]);
+        }
+
         $data = $request->validate(['email' => ['required', 'string', 'email', 'max:255']], [
             'email.*' => 'Saisissez une adresse e-mail valide.',
         ]);
-        $email = mb_strtolower($data['email']);
+        $email = $data['email'];
         $codes->send($email, $request->session()->getId());
         $request->session()->put([
             'registration.email' => $email,
