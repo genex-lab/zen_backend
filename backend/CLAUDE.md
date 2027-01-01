@@ -1,3 +1,5 @@
+Read the [project instructions](../AGENTS.md) and [skill catalog](../SKILLS.md). Use the shared [root skills directory](../.agents/skills/).
+
 <laravel-boost-guidelines>
 === foundation rules ===
 

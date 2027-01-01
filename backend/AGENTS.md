@@ -2,13 +2,11 @@
 
 Follow the [project OWASP requirements](../docs/security/owasp.md) and [agent instructions](../SKILLS.md#обязательные-требования-owasp) when writing documentation, implementing or reviewing code, and designing or running tests.
 
-<laravel-boost-guidelines>
 ## Project skills
 
-- Laravel backend work: use `.agents/skills/laravel-best-practices/SKILL.md`. Read the relevant rule files linked by its index before editing Laravel code.
-- Tests: also use `.agents/skills/testing-best-practices/SKILL.md` when creating or changing tests.
-- These skills are installed in the project under `backend/.agents/skills/` by Laravel Boost and should be treated as part of this repository's development guidance.
+Use the [repository skill catalog](../SKILLS.md) and [root skills directory](../.agents/skills/). For Laravel work, read [laravel-best-practices](../.agents/skills/laravel-best-practices/SKILL.md) and relevant rules before editing. For tests, also read [testing-best-practices](../.agents/skills/testing-best-practices/SKILL.md).
 
+<laravel-boost-guidelines>
 === foundation rules ===
 
 # Laravel Boost Guidelines

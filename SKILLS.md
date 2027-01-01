@@ -14,8 +14,17 @@
 
 ## Скиллы по типам задач
 
-В таблице указаны дополнительные скиллы. Прочерк означает, что для этого типа задач дополнительные скиллы пока не назначены.
+Единственный источник навыков — [`.agents/skills/`](.agents/skills/) в корне репозитория. Перед работой прочитай соответствующий `SKILL.md` и применимые файлы правил, на которые он ссылается.
 
-| Тип задачи | Дополнительные скиллы |
+| Тип задачи | Обязательный навык |
 | --- | --- |
-| Любая задача, связанная с Laravel-приложением или его кодом: разработка, изменение, отладка, ревью или рефакторинг | [laravel-best-practices](backend/.agents/skills/laravel-best-practices/SKILL.md) — обязательно прочитай перед началом работы и следуй его указаниям; перед правками также изучи перечисленные в нём файлы правил, относящиеся к задаче |
+| Перед установкой, созданием, переносом, обновлением или регистрацией любого проектного навыка обязательно используй | [zenprix-skill-installer](.agents/skills/zenprix-skill-installer/SKILL.md) |
+| Разработка, изменение, отладка, ревью и рефакторинг Laravel | [laravel-best-practices](.agents/skills/laravel-best-practices/SKILL.md) |
+| Создание и изменение тестов | [testing-best-practices](.agents/skills/testing-best-practices/SKILL.md) |
+| Определение соглашений проекта | [infer-conventions](.agents/skills/infer-conventions/SKILL.md) |
+| Разработка интерфейса с Tailwind CSS | [tailwindcss-development](.agents/skills/tailwindcss-development/SKILL.md) |
+| Развёртывание в Laravel Cloud | [deploying-to-cloud](.agents/skills/deploying-to-cloud/SKILL.md) |
+
+## Обновление навыков
+
+Обновляй навыки в корневом каталоге. При обновлении инструкций Laravel Boost используй `--ignore-skills`. Не создавай копии или символические ссылки в каталогах приложений.
