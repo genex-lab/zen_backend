@@ -1,7 +1,7 @@
 # Документация ZenPrix
 
 - Статус: Draft
-- Версия: 1.0
+- Версия: 1.1
 - Обновлено: 2027-01-01
 
 Документация описывает целевое поведение ZenPrix. Начните с [видения продукта](product/vision.md) и [обзора архитектуры](architecture/overview.md). Для работы с проектом используйте [инструкции агента](../AGENTS.md), [каталог навыков](../SKILLS.md) и [корневую папку навыков](../.agents/skills/).
@@ -20,7 +20,7 @@
 
 ## Функциональные требования
 
-- [ZenPrix — уровни доступа и роли](specifications/access-control.md)
+- [ZenPrix — группы пользователей и права доступа](specifications/access-control.md)
 - [Регистрация и вход в ZenPrix](specifications/authentication.md)
 - [Гостевые списки и перенос в аккаунт](specifications/guest-lists.md)
 - [Отзывы и рейтинги](specifications/reviews.md)
