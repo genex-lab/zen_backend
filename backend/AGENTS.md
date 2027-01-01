@@ -1,3 +1,7 @@
+## ZenPrix security requirements
+
+Follow the [project OWASP requirements](../docs/security/owasp.md) and [agent instructions](../SKILLS.md#обязательные-требования-owasp) when writing documentation, implementing or reviewing code, and designing or running tests.
+
 <laravel-boost-guidelines>
 ## Project skills
 
