@@ -2,7 +2,9 @@
 
 namespace App\Providers\Filament;
 
-use Filament\Http\Middleware\Authenticate;
+use App\Filament\Auth\Login;
+use App\Http\Middleware\AuthenticatePanel;
+use App\Http\Middleware\ExpireInactivePanelSession;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -10,6 +12,7 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -18,6 +21,8 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Illuminate\View\View;
+use Livewire\Livewire;
 
 class ZenpanelPanelProvider extends PanelProvider
 {
@@ -26,8 +31,19 @@ class ZenpanelPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('zenpanel')
-            ->path('zenpanel')
-            ->login()
+            ->path('')
+            ->login(Login::class)
+            ->bootUsing(function (Panel $panel): void {
+                if (Livewire::originalPath() === trim($panel->route('auth.login', absolute: false), '/')) {
+                    app()->setLocale('fr');
+                    $panel->brandName('ZenPrix')->brandLogo(view('auth.logo'));
+                }
+            })
+            ->renderHook(PanelsRenderHook::AUTH_LOGIN_FORM_AFTER, fn (): View => view('auth.form-footer', [
+                'prompt' => 'Pas encore inscrit ?',
+                'href' => route('registration.show', absolute: false),
+                'label' => 'S’inscrire',
+            ]))
             ->colors([
                 'primary' => Color::Amber,
             ])
@@ -46,6 +62,7 @@ class ZenpanelPanelProvider extends PanelProvider
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,
+                ExpireInactivePanelSession::class,
                 ShareErrorsFromSession::class,
                 PreventRequestForgery::class,
                 AuthenticateSession::class,
@@ -53,7 +70,7 @@ class ZenpanelPanelProvider extends PanelProvider
                 DispatchServingFilamentEvent::class,
             ])
             ->authMiddleware([
-                Authenticate::class,
-            ]);
+                AuthenticatePanel::class,
+            ], isPersistent: true);
     }
 }
