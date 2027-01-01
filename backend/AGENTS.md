@@ -1,4 +1,10 @@
 <laravel-boost-guidelines>
+## Project skills
+
+- Laravel backend work: use `.agents/skills/laravel-best-practices/SKILL.md`. Read the relevant rule files linked by its index before editing Laravel code.
+- Tests: also use `.agents/skills/testing-best-practices/SKILL.md` when creating or changing tests.
+- These skills are installed in the project under `backend/.agents/skills/` by Laravel Boost and should be treated as part of this repository's development guidance.
+
 === foundation rules ===
 
 # Laravel Boost Guidelines
