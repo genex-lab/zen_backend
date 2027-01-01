@@ -6,6 +6,7 @@ use App\Filament\Auth\Login;
 use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Testing\TestResponse;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -22,31 +23,34 @@ class AdminLoginTest extends TestCase
         $cookie = config('session.cookie');
         $this->withCookie($cookie, $response->getCookie($cookie)->getValue());
 
-        foreach ([599, 599, 600] as $seconds) {
-            $this->travel($seconds)->seconds();
-            Auth::forgetGuards();
-            session()->flush();
-            $response = $this->get('/');
-            if ($seconds < 600) {
-                $response->assertOk();
-            }
-        }
-
-        $response->assertRedirect('/login');
+        $this->requestAfter(599, '/')->assertOk();
+        $this->requestAfter(599, '/')->assertOk();
+        $this->requestAfter(600, '/')->assertRedirect('/login');
         $this->assertGuest('web');
     }
 
-    public function test_site_activity_does_not_extend_the_panel_session(): void
+    public function test_site_and_panel_idle_timeouts_are_independent(): void
     {
         $this->freezeTime();
         $admin = User::factory()->create(['is_stuff' => true]);
-        $this->actingAs($admin, 'web')->get('/')->assertOk();
+        $cookie = config('session.cookie');
+        Auth::guard('web')->login($admin);
+        $panel = $this->get('/')->assertOk();
+        $this->withCookie($cookie, $panel->getCookie($cookie)->getValue());
 
-        $this->travel(9)->minutes();
-        $this->get('/api/register')->assertOk();
-        $this->travel(1)->minute();
-        $this->get('/register/pending')->assertRedirect('/login');
+        Auth::forgetGuards();
+        session()->flush();
+        session()->migrate();
+        Auth::guard('site')->login($admin);
+        $site = $this->get('/api/register')->assertRedirect('/');
+        $this->withCookie($cookie.'_site', $site->getCookie($cookie.'_site')->getValue());
+
+        $this->requestAfter(0, '/')->assertOk();
+        $this->requestAfter(540, '/api/register')->assertRedirect('/');
+        $this->requestAfter(60, '/register/pending')->assertRedirect('/login');
         $this->assertGuest('web');
+        $this->requestAfter(601, '/api/register')->assertRedirect('/');
+        $this->assertAuthenticatedAs($admin, 'site');
     }
 
     public function test_admin_login_does_not_offer_remember_me(): void
@@ -72,5 +76,14 @@ class AdminLoginTest extends TestCase
 
         $this->assertAuthenticatedAs($admin, 'web');
         $this->assertNull($admin->refresh()->remember_token);
+    }
+
+    private function requestAfter(int $seconds, string $path): TestResponse
+    {
+        $this->travel($seconds)->seconds();
+        Auth::forgetGuards();
+        session()->flush();
+
+        return $this->get($path);
     }
 }
