@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\Pages\Auth\Login;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -31,6 +32,10 @@ class ZenmasterPanelProvider extends PanelProvider
             ->path('zenmaster')
             ->login(Login::class)
             ->passwordReset()
+            ->profile()
+            ->multiFactorAuthentication([
+                AppAuthentication::make()->brandName('ZenPrix')->recoverable(),
+            ])
             ->colors([
                 'primary' => Color::Amber,
             ])
