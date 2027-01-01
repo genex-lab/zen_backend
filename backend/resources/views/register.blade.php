@@ -66,9 +66,9 @@
                 </x-filament::input.wrapper>
             </div>
             <div>
-                <label for="last_name">Nom (facultatif)</label>
+                <label for="last_name">Nom</label>
                 <x-filament::input.wrapper>
-                    <x-filament::input id="last_name" name="last_name" :value="old('last_name')" autocomplete="family-name" maxlength="255" />
+                    <x-filament::input id="last_name" name="last_name" :value="old('last_name')" autocomplete="family-name" maxlength="255" required />
                 </x-filament::input.wrapper>
             </div>
             @foreach (['password' => 'Mot de passe', 'password_confirmation' => 'Confirmer le mot de passe'] as $field => $label)

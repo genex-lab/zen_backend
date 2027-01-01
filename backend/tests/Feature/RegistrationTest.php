@@ -8,6 +8,7 @@ use App\Notifications\WelcomeMail;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Notifications\AnonymousNotifiable;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
@@ -124,6 +125,19 @@ class RegistrationTest extends TestCase
         }
 
         $this->postJson('/api/register/verify', ['code' => $code])->assertInvalid('code');
+        $this->assertDatabaseCount('users', 0);
+    }
+
+    public function test_panel_registration_requires_a_non_empty_last_name(): void
+    {
+        Notification::fake();
+        $code = $this->sendCode(panel: true);
+        $this->postJson('/register/verify', ['code' => $code])->assertJsonPath('step', 'details');
+
+        $this->from('/register')->post('/register', Arr::except(self::DETAILS, 'last_name'))
+            ->assertRedirect('/register')->assertSessionHasErrors('last_name');
+        $this->post('/register', ['last_name' => '   '] + self::DETAILS)
+            ->assertSessionHasErrors(['last_name' => 'Saisissez votre nom de famille.']);
         $this->assertDatabaseCount('users', 0);
     }
 

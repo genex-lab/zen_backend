@@ -113,15 +113,17 @@ class RegistrationController extends Controller
     public function store(Request $request): JsonResponse|RedirectResponse
     {
         $email = $this->emailForStep($request, 'details');
+        $adminRegistration = $request->routeIs('registration.complete');
         $data = $request->validate([
             'first_name' => ['required', 'string', 'max:253'],
-            'last_name' => ['nullable', 'string', 'max:255'],
+            'last_name' => [$adminRegistration ? 'required' : 'nullable', 'string', 'max:255'],
             'password' => [
                 'required', 'string', 'confirmed', Password::min(12)->mixedCase(),
                 'regex:/\p{Nd}/u', 'regex:/[\p{P}\p{S}]/u', 'not_regex:/\x00/',
             ],
         ], [
             'first_name.*' => 'Saisissez un prénom de 253 caractères maximum.',
+            'last_name.required' => 'Saisissez votre nom de famille.',
             'last_name.*' => 'Le nom doit contenir au maximum 255 caractères.',
             'password.confirmed' => 'Les mots de passe ne correspondent pas.',
             'password.*' => 'Votre mot de passe doit respecter toutes les conditions.',
@@ -146,7 +148,6 @@ class RegistrationController extends Controller
         $source = $request->input('return_to', $request->session()->get('registration.return_to'));
         $request->session()->forget('registration');
         $this->guard($request)->login($user);
-        $adminRegistration = $request->routeIs('registration.complete');
         defer(fn () => $user->notify(new WelcomeMail(awaitingApproval: $adminRegistration)));
 
         if ($adminRegistration) {
